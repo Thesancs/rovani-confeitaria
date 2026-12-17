@@ -31,10 +31,24 @@ const s = (
   unit_label,
   image_url: `/fotos/${photo}.webp`,
   badge,
+  caption: CAPTIONS[slug] ?? null,
   active: true,
   featured,
   sort,
 });
+
+const CAPTIONS: Record<string, string> = {
+  "brownie-burger": "Deu a louca na confeiteira… e o surto de novidades veio!",
+  "brownie-morango": "Tem combinações que conquistam à primeira mordida.",
+  "bites-brownie-berry": "Pra quem ama doce que surpreende no sabor e na apresentação.",
+  "cone-trufado": "Vos apresento essa beldade…",
+  "pao-de-mel": "Impossível comer um só.",
+  "palha-italiana-cravejada": "Experimente e descubra seu novo vício!",
+  "copo-da-felicidade": "Cada mordida é um momento de felicidade.",
+  "docinhos-flor": "Mais do que doces, carinho em cada detalhe.",
+  "kit-festa": "Vamos adoçar esse momento juntos!",
+  "kit-empresarial": "Sua empresa pode adoçar o dia de alguém.",
+};
 
 const SEED_PRODUCTS: Product[] = [
   s("brownie-burger", "Brownie Burger", "Dois brownies macios recheados com Nutella, brigadeiro branco, morangos frescos e brigadeiro gourmet.", "brownies", "unidade", "brownie-burger", "O mais pedido", true, 1),

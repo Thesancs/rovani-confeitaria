@@ -11,6 +11,7 @@ export type Product = {
   image_url: string | null;
   image_path?: string | null;
   badge: string | null;
+  caption?: string | null;
   active: boolean;
   featured: boolean;
   sort: number;

@@ -3,7 +3,8 @@ import { z } from "zod";
 import { db, hasSupabase } from "@/lib/supabase/admin";
 import { getProductsByIds } from "@/lib/catalog";
 import { classifySource } from "@/lib/attribution";
-import { dateBR, money, onlyDigits } from "@/lib/format";
+import { onlyDigits } from "@/lib/format";
+import { buildMessage } from "@/lib/message";
 import { storeWhatsapp } from "@/lib/store";
 import type { OrderItem } from "@/lib/types";
 
@@ -97,18 +98,16 @@ export async function POST(req: Request) {
     });
   }
 
-  const lines = [
-    `Olá, Rovani! Quero fazer um pedido${ref ? ` (${ref})` : ""}:`,
-    "",
-    ...items.map((i) => `• ${i.quantity}x ${i.name}${i.price_cents != null ? ` — ${money(i.price_cents * i.quantity)}` : " — sob consulta"}`),
-    "",
-    total > 0 ? `Total: ${money(total)}${hasUnpriced ? " + itens sob consulta" : ""}` : "Valores: a confirmar",
-    `Nome: ${o.customer_name}`,
-    o.fulfillment === "entrega" ? `Entrega no bairro ${o.neighborhood}` : "Vou retirar",
-    o.wanted_date ? `Para o dia ${dateBR(o.wanted_date)}` : "",
-    o.notes ? `Obs.: ${o.notes}` : "",
-  ].filter((l, idx, arr) => l !== "" || (idx > 0 && arr[idx - 1] !== ""));
+  const text = buildMessage({
+    ref,
+    items,
+    name: o.customer_name,
+    fulfillment: o.fulfillment,
+    neighborhood: o.neighborhood,
+    wantedDate: o.wanted_date || null,
+    notes: o.notes,
+  });
 
-  const url = `https://wa.me/${storeWhatsapp()}?text=${encodeURIComponent(lines.join("\n").trim())}`;
+  const url = `https://wa.me/${storeWhatsapp()}?text=${encodeURIComponent(text)}`;
   return NextResponse.json({ ref, whatsapp_url: url });
 }

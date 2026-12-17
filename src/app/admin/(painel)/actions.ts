@@ -25,6 +25,7 @@ const productSchema = z.object({
   category_id: z.string().min(1, "Escolha a categoria"),
   unit_label: z.string().trim().min(1).max(20),
   badge: z.string().trim().max(24),
+  caption: z.string().trim().max(120).optional().default(""),
   sort: z.coerce.number().int().min(0).max(999),
 });
 
@@ -61,6 +62,7 @@ export async function saveProduct(_prev: FormState, form: FormData): Promise<For
     category_id: v.category_id,
     unit_label: v.unit_label,
     badge: v.badge || null,
+    caption: v.caption || null,
     sort: v.sort,
     price_cents: price,
     active: form.get("active") === "on",

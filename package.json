@@ -6,11 +6,12 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "vitrine": "node scripts/build-vitrine.mjs",
+    "predev": "node scripts/build-vitrine.mjs",
+    "prebuild": "node scripts/build-vitrine.mjs"
   },
   "dependencies": {
-    "@fontsource-variable/figtree": "^5.3.1",
-    "@fontsource-variable/fraunces": "^5.3.2",
     "@supabase/ssr": "^0.7.0",
     "@supabase/supabase-js": "^2.57.0",
     "lucide-react": "^0.554.0",
@@ -24,6 +25,14 @@
     "@types/node": "^22.0.0",
     "@types/react": "^19.1.9",
     "@types/react-dom": "^19.1.7",
+    "esbuild": "^0.28.2",
     "typescript": "^5.9.2"
-  }
+  },
+  "browserslist": [
+    "chrome >= 111",
+    "edge >= 111",
+    "firefox >= 111",
+    "safari >= 16.4",
+    "ios_saf >= 16.4"
+  ]
 }

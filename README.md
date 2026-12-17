@@ -7,6 +7,8 @@ Site e painel da Rovani Confeitaria (@_rovani.doces), Paulínia/SP.
 
 Stack: Next.js 15 (App Router) · Supabase (Postgres, Auth, Storage) · Vercel.
 
+A página pública (`/`) não usa React no navegador: `src/app/route.ts` gera o HTML com `src/vitrine/` (CSS e um script pequeno, minificados por `scripts/build-vitrine.mjs` no `predev`/`prebuild`). É isso que mantém o Lighthouse em 100. O painel `/admin` continua em Next/React. Design: `DESIGN.md` e `PRODUCT.md`.
+
 ## Rodar local
 
 ```bash
@@ -20,7 +22,7 @@ Sem as variáveis do Supabase o site abre com o cardápio inicial (fotos em `pub
 ## Configurar o Supabase (uma vez)
 
 1. Crie um projeto (região `sa-east-1`).
-2. SQL Editor → rode `supabase/migrations/0001_init.sql`. Isso cria as tabelas, o bucket `produtos` e o cardápio inicial.
+2. SQL Editor → rode `supabase/migrations/0001_init.sql` e depois `0002_captions.sql`. Isso cria as tabelas, o bucket `produtos`, o cardápio inicial e as frases da Rovani embaixo de cada doce.
 3. Authentication → Users → **Add user** com o e-mail e a senha da Roberta (marque *Auto confirm*).
 4. Dê o papel de administradora (só pelo SQL; o usuário não consegue alterar isso sozinho):
 

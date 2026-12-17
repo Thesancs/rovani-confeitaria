@@ -37,6 +37,10 @@ export function ProductForm({ product, categories, saved }: { product?: Product;
           <span>Descrição</span>
           <textarea name="description" defaultValue={product?.description} rows={3} maxLength={400} />
         </label>
+        <label className="field">
+          <span>Frase da Rovani (aparece em letra cursiva embaixo do doce)</span>
+          <input name="caption" defaultValue={product?.caption ?? ""} maxLength={120} placeholder="Vos apresento essa beldade…" />
+        </label>
         <div className="a-row">
           <label className="field">
             <span>Categoria</span>
