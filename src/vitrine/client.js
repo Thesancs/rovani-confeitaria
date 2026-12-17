@@ -54,6 +54,23 @@ function track(type, productId) {
   $("#greet").textContent = h < 5 ? "Insônia doce? 🌙" : h < 12 ? "Bom dia! ☀️" : h < 18 ? "Boa tarde!" : "Bateu a vontade da noite? 🌙";
 }
 
+/* ---------- reflexo passando pelo logo dourado ---------- */
+{
+  const r = $(".palco-reflexo i");
+  if (r && !reduced && r.animate) {
+    const passa = () =>
+      r.animate([{ transform: "translateX(-120%)" }, { transform: "translateX(420%)" }], {
+        duration: 1600,
+        easing: "cubic-bezier(.45,0,.2,1)",
+        fill: "both",
+      });
+    setTimeout(() => {
+      passa();
+      setInterval(passa, 7000);
+    }, 1400);
+  }
+}
+
 /* ---------- carrinho ---------- */
 const KEY = "rv_cart_v1";
 let cart = new Map(
