@@ -1,41 +1,43 @@
 # Design — Rovani Confeitaria
 
-World: **vitrine com plaquinhas**, the display case of the confeitaria seen from the front. Each sweet stands on a rosé glass ledge with a bordô price tag on a wooden stick; picking a sweet means touching its tag. Built code-led from the direction contract in `.impeccable/surfaces/src-app-site-page-tsx.md` (seed:632ef167a032ac2a).
+World: **vitrine com plaquinhas**, the display case of the confeitaria seen from the front, now in a delicate register (lace, cream paper, hairlines). Each sweet stands on a rosé glass ledge with a bordô price tag on a wooden stick; picking a sweet means touching its tag. Built code-led from the direction contract in `.impeccable/surfaces/src-app-site-page-tsx.md` (seed:632ef167a032ac2a).
 
 Source of truth for the public page: `src/vitrine/vitrine.css` (tokens + components), `src/vitrine/render.ts` (markup), `src/vitrine/client.js` (behaviour). The admin panel shares the tokens through `src/app/globals.css` and is styled in `src/app/admin/admin.css`.
 
-## Palette: two inks from the Instagram
+## Palette: delicate register (Dec 2026)
+
+The user pinned the delicacy of a reference (Nuvem de Chocolate branding) while keeping Rovani's identity. Only the softness was borrowed: nothing of that brand (cloud mark, swirl icon) is reused.
 
 | Token | Value | Role |
 | --- | --- | --- |
-| `--rosa` | `#f9b8c9` | Logo pink. Ink on bordô (headline, price, tag buttons), active tag ground |
-| `--rosa-fundo` | `#fbd0dc` | Page ground |
-| `--rosa-claro` | `#fde3ea` | Order sheet ground |
-| `--rose` | `#c8707f` | Story-highlight rosé: only where the two inks meet (ledges, off-register edge of the active tag, the strip under the top band) |
-| `--bordo` | `#7b2236` | Signature wine. Top band, tags, order bar, primary text on pink |
-| `--bordo-fundo` | `#5e1527` | Footer, pressed states |
-| `--bordo-ink` | `#47101d` | Body text on pink |
+| `--papel` | `#fdf6f1` | Page ground: cream paper with a rosé 24px grid (`--grade`) |
+| `--algodao` | `#fcdde4` | Cotton-pink fields: top band, kits tray, footer |
+| `--rosa` | `#f9b8c9` | Logo pink: buttons on bordô, selection |
+| `--rosa-claro` | `#fff0f3` | Tag card ground |
+| `--rose` / `--rose-texto` | `#c8707f` / `#a8495a` | Story-highlight rosé: hairlines, icons, dashed stitching, script captions |
+| `--caramelo` | `#c9905f` | Wooden stick only |
+| `--bordo` | `#7b2236` | Signature wine: headings, primary buttons, order bar, active tag |
+| `--renda` | `#ffffff` | Lace and plate white |
 
-Rules:
-- Two inks only. Any third colour has to come from them overlapping (`--rose`). No cream, no kraft, no WhatsApp green: the send button is bordô with the WhatsApp mark.
-- Color is committed at page scale: the ground is pink and whole regions are bordô (top band, kits shelf, order bar, footer).
-- Contrast: bordô on `--rosa-fundo` ≈ 7:1; `--rosa` on bordô ≈ 6.4:1. Secondary text on pink is `#6c2f3d`, never gray.
+Rules: bordô is the ink, not a field. The only bordô surfaces are the order bar, the primary buttons and a tag that is in the box. Large areas stay cream or cotton pink. Secondary text is `#7a4553`.
 
 ## Type
 
-- **Bricolage Grotesque** (variable, self-hosted `public/fonts/bricolage.woff2`). Display at weight 800, `wdth` 85, tracking −0.035 to −0.04em: h1 `clamp(2.6rem, 11.5vw, 5.6rem)`, shelf titles `clamp(1.8rem, 7vw, 3.4rem)`. Body 1rem/1.5. Prices and counts use tabular numerals.
-- **Yellowtail** (self-hosted `public/fonts/yellowtail.woff2`): the signature voice of the logo. Used for the sweet's name on the tag, the script word in headings ("hoje?", "a Rovani monta"), Rovani's own captions under each sweet, and the footer line. Never for UI controls.
-- Fallback faces with metric overrides (`Bricolage Fallback`, `Yellowtail Fallback`) keep layout shift at zero. Fonts are not preloaded: the LCP photo goes first.
+- **Corben 700** (headings and h1), a soft rounded serif. `clamp(2rem, 8.2vw, 4.4rem)` for h1; on mobile the h1 always takes two lines, with the script word on its own line, so the font swap cannot reflow it.
+- **Nunito** (variable; body, UI, prices with tabular numerals).
+- **Yellowtail**: the logo's signature. Used for the sweet name on the tag, the script word in headings, Rovani's quotes and the footer line.
+- All three are self-hosted in `public/fonts`, subset to Latin plus Portuguese punctuation, and not preloaded. Metric-matched fallbacks use `local("Arial")`, `local("Liberation Sans")` and `local("Roboto")` so the layout does not shift on swap (CLS 0.001).
 
 ## Components
 
-- **Top band**: bordô, bottom radius 32/48px, rosé strip offset under it. Logo in a pink ring, handle, h1 with the script word, a lede that opens with the time-of-day greeting (Paulínia time, UTC−3).
-- **Destaques**: Instagram highlight circles (pink ring, bordô inner border) linking to each shelf.
-- **Doce**: photo (6:5, radius 18/18/3/3) standing on a 14px rosé glass **ledge**. Neighbouring ledges touch and read as one shelf per row. Badge pill top-right.
-- **Plaquinha (tag)**: bordô card, radius 14/14/14/4, a wooden stick going up into the photo, a punched hole, rotation −2.5° / +2° alternating. Name in script, price in sans (or "sob consulta"), full-width pink "Quero" pill (44px). **Active state**: the card flips to pink with bordô ink and a 4px rosé off-register edge (the only hard offset in the system), and the stepper shows "N na caixa".
-- **Kits shelf**: the same parts with inverted inks on a bordô field.
-- **Comanda bar**: fixed bordô bar at the bottom on mobile; docked top-right (372px) at ≥1024px with the page padded right. It holds the three steps with an SVG arrow marking the current one, the box count (pink rotated square), the total and "Conferir".
-- **Comanda sheet**: bottom sheet (side panel at ≥1024px) with the lines, minimal fields (name, WhatsApp, pickup or delivery plus neighbourhood, date, note) and a white speech bubble showing the literal WhatsApp message as it is written.
+- **Top band**: cotton pink with a scalloped lace edge hanging below, logo in a white ring, h1 in bordô with a rosé script word, and a lede that opens with the greeting for the time of day.
+- **Destaques**: white rings with a rosé hairline, like Instagram highlights.
+- **Shelf title**: centered Corben between two line-drawn hearts (`--coracao`, the logo's heart with a small spiral).
+- **Doce**: photo in a white "plate" (5px white border, radius 22) over a lace doily strip (`.ledge`).
+- **Plaquinha**: soft pink card with a rosé hairline, inner dashed stitching, a hole and a caramel stick. Name in script, price in Nunito 900, bordô pill "Quero". In the box, it turns bordô with pink ink and shows "N na caixa".
+- **Kits tray**: a cotton-pink tray with dotted lace at top and bottom.
+- **Estampa**: a repeating line-icon band (heart, cone, docinho, brownie) in rosé above the footer. It drifts sideways with scroll.
+- **Comanda**: bordô bar (docked right at ≥1024px), sheet on grid paper with white fields, dashed separators, and the WhatsApp message in a white bubble.
 
 ## Motion
 
@@ -49,10 +51,10 @@ One authored sequence, CSS and Web Animations only:
 ## Performance rules (Lighthouse 100)
 
 - The public page ships no framework JS. `src/app/route.ts` returns HTML with CSS and an ~8KB script inlined, minified by `scripts/build-vitrine.mjs` (runs on predev/prebuild). ISR every 60s.
-- The LCP photo is preloaded with `fetchpriority=high`; other photos are lazy and go through `/_next/image` (AVIF/WebP).
+- The LCP photo is preloaded with `fetchpriority=high`; other photos are lazy and go through `/_next/image` (AVIF/WebP). Do not preload fonts: it delays the LCP photo and caused layout shift in tests.
 - Offscreen shelves and the closed form use `content-visibility`.
 - Avoid `Intl` time-zone and locale calls in the client script: they cost about 70ms on a throttled phone.
 
 ## Not canonized
 
-The overshoot easing `--pop` on the tag stake and the count bump is flagged by the detector as bouncy. It is kept as a deliberate physical sway, but it is not a general easing for the system.
+The slight overshoot `--sway` is used only on the tag being staked and on the Conferir button; it is not a general easing.

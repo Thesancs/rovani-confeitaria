@@ -107,7 +107,7 @@ export function renderVitrine({ categories, products }: { categories: Category[]
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
-<meta name="theme-color" content="#7b2236">
+<meta name="theme-color" content="#fcdde4">
 ${site ? `<link rel="canonical" href="${esc(site)}/">` : ""}
 <meta property="og:title" content="Rovani Confeitaria">
 <meta property="og:description" content="Amor em cada pedacinho. Escolhe na vitrine e manda no Zap.">
@@ -151,6 +151,7 @@ ${shelvesHtml}
   </section>
 </main>
 
+<div class="estampa" aria-hidden="true"></div>
 <footer class="rodape">
   <p class="rodape-script">Amor em cada pedacinho</p>
   <p>Rovani Confeitaria · Paulínia, SP</p>

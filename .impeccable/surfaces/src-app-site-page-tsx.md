@@ -33,3 +33,8 @@ FORM: vitrine de confeitaria com plaquinhas de preço, candidata 7 de 7 da lista
 Motion: estilo hyperframes, uma sequência coreografada na entrada (prateleira acende, doces deslizam, plaquinhas espetam) e scroll-driven nas prateleiras; tudo em CSS/WAAPI, sem biblioteca.
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
+
+## Direction update (Dec 2026, pinned by the user)
+
+seed: none (pinned) — "Está aqui um exemplo de design system que quero seguir, delicadeza, mas mantendo a comunicação da marca" (reference: behance.net/gallery/124416803/NUVEM-DE-CHOCOLATE-BRANDING).
+OWN-WORLD (revised): the same vitrine (shelves, tags on sticks, comanda) in a delicate register: cream grid paper, cotton pink fields, scalloped lace from Rovani's own lace cups, rosé hairlines and line icons, Corben + Nunito + the Yellowtail signature. Bordô is ink and action only. Rovani's colors and voice stay; nothing of the reference brand is reused.

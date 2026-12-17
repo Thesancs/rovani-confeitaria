@@ -166,7 +166,7 @@ function render() {
   const countEl = $("#count");
   if (countEl.textContent !== String(count)) {
     countEl.textContent = count;
-    if (!reduced) countEl.animate([{ transform: "translateY(-60%) scale(.6)" }, { transform: "none" }], { duration: 450, easing: "cubic-bezier(.34,1.56,.64,1)" });
+    if (!reduced) countEl.animate([{ transform: "translateY(-60%) scale(.6)" }, { transform: "none" }], { duration: 450, easing: "cubic-bezier(.16,1,.3,1)" });
   }
   $("#sum").innerHTML =
     count === 0
