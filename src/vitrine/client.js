@@ -51,7 +51,8 @@ function track(type, productId) {
 /* ---------- cumprimento pela hora de Paulínia ---------- */
 {
   const h = brt().getUTCHours();
-  $("#greet").textContent = h < 5 ? "Insônia doce? 🌙" : h < 12 ? "Bom dia! ☀️" : h < 18 ? "Boa tarde!" : "Bateu a vontade da noite? 🌙";
+  const g = $("#greet");
+  if (g) g.textContent = h < 5 ? "Insônia doce? 🌙" : h < 12 ? "Bom dia! ☀️" : h < 18 ? "Boa tarde!" : "Bateu a vontade da noite? 🌙";
 }
 
 /* ---------- reflexo passando pelo logo dourado ---------- */

@@ -61,8 +61,6 @@ function doce(p: Product, i: number, eager: boolean) {
   <div class="doce-photo">${photo(p, eager)}${p.badge ? `<span class="doce-badge">${esc(p.badge)}</span>` : ""}</div>
   <span class="ledge" aria-hidden="true"></span>
   ${tag(p)}
-  ${p.caption ? `<p class="doce-caption">“${esc(p.caption)}”</p>` : ""}
-  <p class="doce-desc">${esc(p.description)}</p>
 </li>`;
 }
 
@@ -81,7 +79,6 @@ export function renderVitrine({ categories, products }: { categories: Category[]
       const kits = s.id === "kits";
       return `<section id="prateleira-${esc(s.id)}" class="shelf${kits ? " shelf-kits" : ""}" aria-labelledby="t-${esc(s.id)}">
   <h2 id="t-${esc(s.id)}" class="shelf-title">${kits ? 'Festa ou empresa? <span class="h2-script">a Rovani monta</span>' : esc(s.name)}</h2>
-  ${kits ? '<p class="shelf-note">Conta o tamanho do evento e o orçamento na comanda que ela responde no WhatsApp.</p>' : ""}
   <ul class="shelf-row">${s.items.map((p) => doce(p, n++, false)).join("")}</ul>
 </section>`;
     })
@@ -119,19 +116,20 @@ ${site ? `<meta property="og:image" content="${esc(site)}/fotos/brownie-burger.w
 <style>${css}</style>
 </head>
 <body>
-<header class="top">
+<nav class="barra" aria-label="Rovani Confeitaria">
+  <a class="barra-icone" href="${esc(STORE.instagram)}" rel="noopener" target="_blank" aria-label="Instagram ${esc(STORE.instagramHandle)}">${ICON.insta(20)}</a>
+  <a class="barra-logo" href="#topo" aria-label="Rovani Confeitaria, voltar ao início"><img src="/logo-rovani.svg" alt="" width="1114" height="548"></a>
+  <a class="barra-icone" href="${esc(whats)}" rel="noopener" target="_blank" aria-label="Falar com a Rovani no WhatsApp">${ICON.zap(20)}</a>
+</nav>
+<header class="top" id="topo">
   <div class="top-in">
-    <p class="top-handle"><strong>${esc(STORE.instagramHandle)}</strong> · Paulínia · tudo sob encomenda</p>
+    <h1 class="sr-only">Rovani Confeitaria: cardápio de doces sob encomenda em Paulínia</h1>
     <div class="palco">
       <span class="palco-luz" aria-hidden="true"></span>
       <img class="palco-logo" src="/logo-ouro.svg" alt="Rovani Confeitaria" width="1114" height="548" decoding="async">
       <span class="palco-reflexo" aria-hidden="true"><i></i></span>
       ${[1, 2, 3].map((i) => `<svg class="faisca f${i}" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z"/></svg>`).join("")}
       <img class="palco-roberta" src="${img("/fotos/roberta-recorte.webp", 384, 70)}" srcset="${img("/fotos/roberta-recorte.webp", 384, 70)} 384w" sizes="(max-width: 760px) 300px, 400px" alt="Roberta, a confeiteira da Rovani, mostrando um doce" width="369" height="504" fetchpriority="high" decoding="async">
-    </div>
-    <div class="top-texto">
-      <h1>O que vai ser <span class="h1-script">hoje?</span></h1>
-      <p class="top-lede"><span class="greet" id="greet">Oi!</span> Toca em “Quero” na plaquinha. A comanda se escreve sozinha e vai pronta pro Zap 💗</p>
     </div>
   </div>
   <nav class="destaques" aria-label="Prateleiras">${destaques}</nav>

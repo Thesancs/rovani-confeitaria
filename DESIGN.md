@@ -30,11 +30,12 @@ Rules: bordô is the ink, not a field. The only bordô surfaces are the order ba
 
 ## Components
 
+- **Barra superior**: sticky, 60px (68px desktop), cotton pink with a lace edge that only shows once the page scrolls under it. Bordô vector logo centered (`public/logo-rovani.svg`), Instagram and WhatsApp as 44px rosé-ringed circles at the sides.
 - **Hero (palco)**: a magazine-cover composition. Roberta is cut out from her feed photo (`public/fotos/roberta-recorte.webp`, alpha matte from two segmentation models merged so the sweet in her hand survives, waist faded into the band). The Rovani logo sits behind her as an embossed gold masthead (`public/logo-ouro.svg`, traced to a vector from her logo file) with a warm light halo and a soft gold glow. A band of light passes through the gold every 7s (`logo-mascara.svg` as the CSS mask), and three small sparkles twinkle. Gold is used only here: `#fff3c8 → #e7c272 → #b88a35 → #f1d58e → #9a6d22`, depth `#8a5d1b`.
-- **Top band**: cotton pink with a scalloped lace edge hanging below. Below the hero: h1 in bordô with a rosé script word (always two lines on mobile), and a lede that opens with the greeting for the time of day.
+- **Top band**: cotton pink with a scalloped lace edge hanging below. Below the hero come only the category highlights, then the products. No visible headline or intro copy (user request); the h1 is screen-reader only.
 - **Destaques**: white rings with a rosé hairline, like Instagram highlights.
 - **Shelf title**: centered Corben between two line-drawn hearts (`--coracao`, the logo's heart with a small spiral).
-- **Doce**: photo in a white "plate" (5px white border, radius 22) over a lace doily strip (`.ledge`).
+- **Doce**: photo in a white "plate" (5px white border, radius 22) over a lace doily strip (`.ledge`), then the tag. No description or caption on the page (kept in the data for the admin and WhatsApp).
 - **Plaquinha**: soft pink card with a rosé hairline, inner dashed stitching, a hole and a caramel stick. Name in script, price in Nunito 900, bordô pill "Quero". In the box, it turns bordô with pink ink and shows "N na caixa".
 - **Kits tray**: a cotton-pink tray with dotted lace at top and bottom.
 - **Estampa**: a repeating line-icon band (heart, cone, docinho, brownie) in rosé above the footer. It drifts sideways with scroll.
